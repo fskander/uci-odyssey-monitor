@@ -28,7 +28,7 @@ class StateTracker:
                     data = json.load(f)
                     self.known_performances = data.get("known_performances", {})
                     self.last_check_timestamp = data.get("last_check_timestamp")
-                    self._is_first_run = len(self.known_performances) == 0
+                    self._is_first_run = self.last_check_timestamp is None and len(self.known_performances) == 0
                     logger.debug(
                         "Loaded %d known performances from state file %s",
                         len(self.known_performances),

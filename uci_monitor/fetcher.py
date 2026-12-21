@@ -50,7 +50,7 @@ class ScheduleFetcher:
     def __init__(
         self,
         cinema_url: str = "https://www.uci-kinowelt.de/kinoprogramm/berlin-east-side-gallery",
-        film_url: Optional[str] = "https://www.uci-kinowelt.de/film/die-odyssee/407923/berlin-east-side-gallery/82",
+        film_url: Optional[str] = "https://www.uci-kinowelt.de/film/dune-part-three/412575/berlin-east-side-gallery/82",
         user_agent: Optional[str] = None,
         proxy_url: Optional[str] = None,
         timeout: int = 25,

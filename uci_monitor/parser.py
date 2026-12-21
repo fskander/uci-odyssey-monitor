@@ -1,7 +1,9 @@
 """Parser for UCI Kinowelt cinema schedule and film HTML pages."""
 
+import html
 import re
 from typing import List, Dict, Set, Tuple, Optional
+from urllib.parse import urlparse, parse_qs
 from uci_monitor.models import Performance
 
 
@@ -11,13 +13,20 @@ class CinemaScheduleParser:
     def __init__(
         self,
         target_titles: Optional[List[str]] = None,
-        target_film_id: Optional[str] = "407923",
+        target_film_id: Optional[str] = "412575",
         require_imax: bool = True,
         require_omu: bool = True,
         exclude_isense: bool = True,
         exclude_german_dub: bool = True,
     ):
-        self.target_titles = target_titles or ["The Odyssey", "Die Odyssee"]
+        self.target_titles = target_titles or [
+            "Dune: Part Three",
+            "Dune: Part 3",
+            "Dune Part Three",
+            "Dune Part 3",
+            "Dune: Teil 3",
+            "Dune: Messiah",
+        ]
         self.target_film_id = target_film_id
         self.require_imax = require_imax
         self.require_omu = require_omu
@@ -40,10 +49,11 @@ class CinemaScheduleParser:
         cinema_name, site_id = self._extract_cinema_info(html_content)
         matching_film_ids, film_title_map = self._extract_matching_film_ids(html_content)
 
+        default_title = self.target_titles[0] if self.target_titles else "Dune: Part Three"
         if self.target_film_id:
             matching_film_ids.add(self.target_film_id)
             if self.target_film_id not in film_title_map:
-                film_title_map[self.target_film_id] = "Die Odyssee"
+                film_title_map[self.target_film_id] = default_title
 
         # Pattern to capture performance badge <a> tag and its inner HTML
         badge_pattern = re.compile(
@@ -59,15 +69,31 @@ class CinemaScheduleParser:
             attr_str, inner_html = match.groups()
             attrs = dict(re.findall(r"([a-zA-Z0-9\-_:]+)=\"([^\"]*)\"", attr_str))
 
-            href = attrs.get("href", "").strip()
-            # If href doesn't lead to kino-buchung, it is likely a footer/recommendation link
-            if not href or "/kino-buchung/" not in href:
+            raw_href = html.unescape(attrs.get("href", "")).strip()
+            if not raw_href:
                 continue
 
-            perf_id_match = re.search(r"performanceId/([^/]+)", href)
-            if not perf_id_match:
+            perf_id = ""
+            href_site_id = ""
+
+            if "/kino-buchung/" in raw_href:
+                perf_id_match = re.search(r"performanceId/([^/]+)", raw_href)
+                if perf_id_match:
+                    perf_id = perf_id_match.group(1).strip()
+                site_id_match = re.search(r"siteId/([^/]+)", raw_href)
+                if site_id_match:
+                    href_site_id = site_id_match.group(1).strip()
+            elif "buchung.uci-kinowelt.de" in raw_href.lower():
+                parsed_url = urlparse(raw_href)
+                qs = parse_qs(parsed_url.query)
+                perf_id = (qs.get("perf_id") or [""])[0].strip()
+                href_site_id = (qs.get("site_id") or [""])[0].strip()
+            else:
+                # If href doesn't match a known booking link format, skip it
                 continue
-            perf_id = perf_id_match.group(1).strip()
+
+            if not perf_id:
+                continue
 
             if perf_id in seen_perf_ids:
                 continue
@@ -77,7 +103,7 @@ class CinemaScheduleParser:
 
             # Check if badge belongs to our target film
             is_target_film = False
-            film_title = film_title_map.get(badge_film_id, "Die Odyssee")
+            film_title = film_title_map.get(badge_film_id, default_title)
 
             if badge_film_id and badge_film_id in matching_film_ids:
                 is_target_film = True
@@ -101,8 +127,7 @@ class CinemaScheduleParser:
             time_str = attrs.get("data-tracking-time") or attrs.get("data-time", "").strip()
             auditorium = attrs.get("data-tracking-auditorium", "").strip()
             badge_cinema = attrs.get("data-tracking-location", "").strip() or cinema_name
-            site_id_match = re.search(r"siteId/([^/]+)", href)
-            badge_site_id = site_id_match.group(1) if site_id_match else site_id
+            badge_site_id = href_site_id or site_id
 
             version_raw = attrs.get("data-version", "").strip()
 
@@ -126,7 +151,7 @@ class CinemaScheduleParser:
             if "attribute-isense" in classes and not any("isens" in t for t in version_tokens):
                 version_raw = f"{version_raw}|isens" if version_raw else "isens"
 
-            full_booking_url = f"https://www.uci-kinowelt.de{href}" if href.startswith("/") else href
+            full_booking_url = f"https://www.uci-kinowelt.de{raw_href}" if raw_href.startswith("/") else raw_href
             direct_booking_url = (
                 f"https://buchung.uci-kinowelt.de/?perf_id={perf_id}&site_id={badge_site_id}"
             )
@@ -142,7 +167,7 @@ class CinemaScheduleParser:
                 site_id=badge_site_id,
                 version_raw=version_raw,
                 subtext=subtext,
-                booking_path=href,
+                booking_path=raw_href,
                 booking_url=full_booking_url,
                 direct_booking_url=direct_booking_url,
             )
@@ -233,12 +258,12 @@ class CinemaScheduleParser:
 
     def _is_title_match(self, title: str) -> bool:
         """Check if candidate title matches any of the target titles."""
-        t_clean = re.sub(r"[^a-zA-Z0-9\s]", " ", title).lower()
+        t_clean = " ".join(re.sub(r"[^a-zA-Z0-9\s]", " ", title).lower().split())
         t_tokens = set(t_clean.split())
 
         for target in self.target_titles:
-            target_clean = re.sub(r"[^a-zA-Z0-9\s]", " ", target).lower()
-            if target_clean in t_clean or t_clean in target_clean:
+            target_clean = " ".join(re.sub(r"[^a-zA-Z0-9\s]", " ", target).lower().split())
+            if target_clean and target_clean in t_clean:
                 return True
             # Keyword matching (e.g. 'odyssey' or 'odyssee')
             target_tokens = set(target_clean.split())

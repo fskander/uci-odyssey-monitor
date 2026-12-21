@@ -16,7 +16,7 @@ class TestFormatFiltering(unittest.TestCase):
 
     def test_all_odyssee_sessions_distribution(self):
         """Verify the exact distribution of format versions across all 40 Odyssee sessions."""
-        parser = CinemaScheduleParser()
+        parser = CinemaScheduleParser(target_titles=["The Odyssey", "Die Odyssee"], target_film_id="407923")
         all_perfs, matching = parser.parse_all_and_filtered(self.sample_html)
 
         self.assertEqual(len(all_perfs), 40)

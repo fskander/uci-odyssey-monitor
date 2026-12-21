@@ -11,13 +11,20 @@ class MonitorConfig:
     """Configuration options for cinema monitoring and notifications."""
 
     cinema_url: str = "https://www.uci-kinowelt.de/kinoprogramm/berlin-east-side-gallery"
-    film_page_url: str = "https://www.uci-kinowelt.de/film/die-odyssee/407923/berlin-east-side-gallery/82"
+    film_page_url: str = "https://www.uci-kinowelt.de/film/dune-part-three/412575/berlin-east-side-gallery/82"
     cinema_id: str = "82"
     cinema_name: str = "UCI Luxe East Side Gallery, Berlin"
     target_titles: List[str] = field(
-        default_factory=lambda: ["The Odyssey", "Die Odyssee"]
+        default_factory=lambda: [
+            "Dune: Part Three",
+            "Dune: Part 3",
+            "Dune Part Three",
+            "Dune Part 3",
+            "Dune: Teil 3",
+            "Dune: Messiah",
+        ]
     )
-    target_film_id: Optional[str] = "407923"
+    target_film_id: Optional[str] = "412575"
     require_imax: bool = True
     require_omu: bool = True
     exclude_isense: bool = True

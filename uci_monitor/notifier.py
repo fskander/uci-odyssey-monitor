@@ -94,7 +94,7 @@ class NtfyNotifier(BaseNotifier):
             title="🔔 UCI Monitor: Test Notification",
             body=(
                 "This is a test notification from the UCI Luxe Berlin monitor.\n"
-                "Target: Christopher Nolan's The Odyssey (Die Odyssee) in IMAX OmU.\n"
+                "Target: Dune: Part Three in IMAX OmU.\n"
                 "System is active and listening for new session drops!"
             ),
             click_url="https://www.uci-kinowelt.de/kinoprogramm/berlin-east-side-gallery",
@@ -163,7 +163,7 @@ class DesktopNotifier(BaseNotifier):
         return self._send_desktop_notification(
             title="UCI Luxe Monitor",
             subtitle="Test Alert",
-            message="Monitoring active for Christopher Nolan's The Odyssey (IMAX OmU)",
+            message="Monitoring active for Dune: Part Three (IMAX OmU)",
         )
 
     def _send_desktop_notification(self, title: str, subtitle: str, message: str) -> bool:

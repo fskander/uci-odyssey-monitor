@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 UCI Kinowelt Booking Monitor & Notifier CLI
-Target: Christopher Nolan's "The Odyssey" (Die Odyssee) in IMAX OmU at UCI Luxe East Side Gallery (Berlin).
+Target: Dune: Part Three in IMAX OmU at UCI Luxe East Side Gallery (Berlin).
 """
 
 import sys
@@ -24,7 +24,7 @@ def setup_logging(verbose: bool = False):
 def build_arg_parser() -> argparse.ArgumentParser:
     """Construct CLI argument parser."""
     parser = argparse.ArgumentParser(
-        description="Automated booking monitor for UCI Luxe East Side Gallery (Berlin) - Christopher Nolan's 'The Odyssey' (IMAX OmU)",
+        description="Automated booking monitor for UCI Luxe East Side Gallery (Berlin) - Dune: Part Three (IMAX OmU)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:

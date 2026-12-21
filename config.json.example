@@ -1,10 +1,10 @@
 {
   "cinema_url": "https://www.uci-kinowelt.de/kinoprogramm/berlin-east-side-gallery",
-  "film_page_url": "https://www.uci-kinowelt.de/film/die-odyssee/407923/berlin-east-side-gallery/82",
+  "film_page_url": "https://www.uci-kinowelt.de/film/dune-part-three/412575/berlin-east-side-gallery/82",
   "cinema_id": "82",
   "cinema_name": "UCI Luxe East Side Gallery, Berlin",
-  "target_titles": ["The Odyssey", "Die Odyssee"],
-  "target_film_id": "407923",
+  "target_titles": ["Dune: Part Three", "Dune: Part 3", "Dune Part Three", "Dune Part 3", "Dune: Teil 3", "Dune: Messiah"],
+  "target_film_id": "412575",
   "require_imax": true,
   "require_omu": true,
   "exclude_isense": true,

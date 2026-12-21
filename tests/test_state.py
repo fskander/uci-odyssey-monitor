@@ -79,6 +79,19 @@ class TestStateTracker(unittest.TestCase):
         drops = tracker2.identify_new_drops([self._create_sample_perf("P1")], notify_existing=False)
         self.assertEqual(len(drops), 0)
 
+    def test_zero_baseline_then_new_drop(self):
+        tracker1 = StateTracker(self.temp_file.name)
+        initial_drops = tracker1.identify_new_drops([], notify_existing=False)
+        self.assertEqual(len(initial_drops), 0)
+        self.assertIsNotNone(tracker1.last_check_timestamp)
+
+        tracker2 = StateTracker(self.temp_file.name)
+        self.assertFalse(tracker2._is_first_run)
+        new_perf = self._create_sample_perf("P_FIRST_REAL_DROP")
+        drops = tracker2.identify_new_drops([new_perf], notify_existing=False)
+        self.assertEqual(len(drops), 1)
+        self.assertEqual(drops[0].performance_id, "P_FIRST_REAL_DROP")
+
 
 if __name__ == "__main__":
     unittest.main()
