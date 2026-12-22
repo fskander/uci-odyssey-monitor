@@ -1,5 +1,5 @@
 {
-  "last_check_timestamp": "2026-12-22T12:10:54.468533+00:00",
+  "last_check_timestamp": "2026-12-22T12:21:30.679298+00:00",
   "total_known_performances": 8,
   "known_performances": {
     "46FF1000023ZIQERCX": {
@@ -50,7 +50,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=66FF1000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=66FF1000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     },
     "5B902000023ZIQERCX": {
       "performance_id": "5B902000023ZIQERCX",
@@ -67,7 +67,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=5B902000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=5B902000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     },
     "6B902000023ZIQERCX": {
       "performance_id": "6B902000023ZIQERCX",
@@ -84,7 +84,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=6B902000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=6B902000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     },
     "7B902000023ZIQERCX": {
       "performance_id": "7B902000023ZIQERCX",
@@ -101,7 +101,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=7B902000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=7B902000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     },
     "8B902000023ZIQERCX": {
       "performance_id": "8B902000023ZIQERCX",
@@ -118,7 +118,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=8B902000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=8B902000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     },
     "9B902000023ZIQERCX": {
       "performance_id": "9B902000023ZIQERCX",
@@ -135,7 +135,7 @@
       "booking_url": "https://buchung.uci-kinowelt.de/?perf_id=9B902000023ZIQERCX&site_id=82",
       "direct_booking_url": "https://buchung.uci-kinowelt.de/?perf_id=9B902000023ZIQERCX&site_id=82",
       "first_seen": "2026-12-21T12:15:21.085279+00:00",
-      "last_seen": "2026-12-22T12:10:54.468493+00:00"
+      "last_seen": "2026-12-22T12:21:30.679268+00:00"
     }
   }
 }
